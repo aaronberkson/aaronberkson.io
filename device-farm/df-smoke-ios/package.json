@@ -1,0 +1,15 @@
+{
+  "name": "df-smoke-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS Device Farm Appium Node.js smoke tests for iOS Safari (web)",
+  "scripts": {
+    "test": "mocha --timeout 600000 tests/*.spec.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "4.22.0"
+  },
+  "devDependencies": {
+    "mocha": "10.4.0"
+  }
+}

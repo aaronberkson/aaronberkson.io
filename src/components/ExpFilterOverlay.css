@@ -1,0 +1,29 @@
+/* src/components/ExpFilterOverlay.css */
+
+/* Anchor to the viewport (like the old Portal did). */
+.exp-overlay {
+  position: fixed;       /* <-- critical change: was absolute */
+  left: 0;
+  right: 0;
+  z-index: 1000;         /* above the WebGL canvas */
+  width: 100%;
+}
+
+.exp-overlay-inner {
+  position: relative;
+  width: 100%;
+  pointer-events: none;  /* let only the bar receive events */
+}
+
+/* Mirror the old centered portal box so widths align with your content.
+   If your site uses a different max width, set this CSS var globally. */
+.exp-overlay-box {
+  pointer-events: auto;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--site-max-width, 1280px);
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

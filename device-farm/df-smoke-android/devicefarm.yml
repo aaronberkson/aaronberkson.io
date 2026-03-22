@@ -1,0 +1,17 @@
+version: 0.1
+phases:
+  install:
+    commands:
+      - echo "Installing dependencies..."
+      - npm ci --no-fund --silent
+  pre_test:
+    commands:
+      - echo "Starting tests..."
+  test:
+    commands:
+      - npm test
+artifacts:
+  - "**/*.png"
+  - "**/*.log"
+  - "**/reports/**/*"
+  - "**/*.txt"

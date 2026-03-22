@@ -1,0 +1,83 @@
+/* --- GPU/compositor hints where they help --- */
+
+/* Don’t promote the whole container (it creates a new stacking context).
+   We keep it simple and set an explicit z-index during the intro instead. */
+.cards-container {
+  position: relative;
+  overflow: visible; /* critical: prevent outer clipping */
+}
+
+/* While the intro is running, keep the cards safely above background smoke */
+.cards-container[data-intro="running"] {
+  z-index: 5;
+}
+
+/* Each card lives inside a neutral wrapper that never clips */
+.card-shell {
+  position: relative;
+  overflow: visible; /* critical: prevents left-edge clipping during slide-in */
+}
+
+/* The element we animate */
+.card-intro {
+  will-change: transform, opacity;
+  transform: translateZ(0); /* promote only the moving thing */
+}
+
+/* Run the animation only while data-intro="running" */
+.cards-container[data-intro="running"] .card-intro {
+  animation-name: demoCardIn;
+  animation-duration: 350ms; /* CARD_ANIMATION_DURATION */
+  animation-timing-function: cubic-bezier(0.3, 0.15, 0.3, 1);
+  animation-fill-mode: both; /* keep final state applied */
+}
+
+/* Stagger purely by DOM order; no JS timing needed */
+.cards-container[data-intro="running"] .card-shell:nth-child(1) .card-intro { animation-delay: 0ms; }
+.cards-container[data-intro="running"] .card-shell:nth-child(2) .card-intro { animation-delay: 150ms; } /* CASCADE_DELAY */
+.cards-container[data-intro="running"] .card-shell:nth-child(3) .card-intro { animation-delay: 300ms; }
+
+/* Slide-in + fade */
+@keyframes demoCardIn {
+  from { transform: translate3d(-120px, 0, 0); opacity: 0; } /* SLIDE_OFFSET */
+  to   { transform: none; opacity: 1; }
+}
+
+/* --- Anti-clipping belts-and-suspenders for Tilt wrappers --- */
+/* react-parallax-tilt renders two nested divs; make sure neither clips. */
+.tilt-root,
+.tilt-root > div,
+.tilt-root > div > div {
+  overflow: visible !important;
+}
+
+/* --- Ensure rounded Bootstrap cards don’t clip their ornaments --- */
+.demo-card-outer { overflow: visible; }
+.demo-card-outer .card { overflow: visible; }
+
+/* Capstone badge layer helper (optional class if you want CSS instead of inline) */
+.capstone-badge-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 4;
+  transform: translate(3px, -3px);
+}
+
+/* -------------------------------------------
+   [ADD] Keep intro visuals, but block h-overflow
+   ------------------------------------------- */
+
+/* We still want overflow visible vertically during intro,
+   but we clamp the horizontal axis to avoid expanding scroll width. */
+.cards-container {
+  overflow-x: clip;
+}
+
+/* Fallback for older engines that don't support overflow: clip */
+@supports not (overflow: clip) {
+  .cards-container {
+    overflow-x: hidden;
+  }
+}
